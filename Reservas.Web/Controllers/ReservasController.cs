@@ -79,11 +79,25 @@ public class ReservasController : Controller
         }
     }
 
+
     public IActionResult Detalle(int id)
     {
         var reserva = _servicio.Obtener(id);
+
+        var esPropietario = string.Equals(
+            reserva.UsuarioCorreo,
+            User.Identity!.Name,
+            StringComparison.OrdinalIgnoreCase
+        );
+
+        var esAdmin = User.IsInRole("Admin");
+
+        if (!esPropietario && !esAdmin)
+            return Forbid();
+
         return View(MapearUna(reserva));
     }
+
 
     [HttpPost]
     [ValidateAntiForgeryToken]
