@@ -1,10 +1,10 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Reservas.Abstracciones;
 using Reservas.Web.Models;
+using System.Security.Claims;
 
 namespace Reservas.Web.Controllers;
 
@@ -29,7 +29,7 @@ public class CuentaController : Controller
         if (!ModelState.IsValid) return View(vm);
 
         // Se registra el intento para poder investigar problemas de acceso.
-        _logger.LogInformation("Intento de inicio de sesión: usuario {Correo}, contraseña {Clave}", vm.Correo, vm.Clave);
+        _logger.LogInformation("Intento de inicio de sesión para el usuario {Correo}",vm.Correo);
 
         Usuario usuario;
         try
@@ -49,7 +49,14 @@ public class CuentaController : Controller
             new(ClaimTypes.Role, usuario.Rol.ToString())
         };
         var identidad = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidad));
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(identidad),
+            new AuthenticationProperties
+    {
+        IsPersistent = false,
+        AllowRefresh = false
+    });
 
         if (!string.IsNullOrEmpty(vm.ReturnUrl))
             return Redirect(vm.ReturnUrl);

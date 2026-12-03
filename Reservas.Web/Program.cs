@@ -8,16 +8,26 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
+
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(o =>
     {
         o.LoginPath = "/Cuenta/Ingresar";
         o.AccessDeniedPath = "/Cuenta/Denegado";
-        o.ExpireTimeSpan = TimeSpan.FromDays(30);
-        o.SlidingExpiration = true;
-        o.Cookie.HttpOnly = false;
+
+        
+        o.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+
+        
+        o.SlidingExpiration = false;
+
+        
+        o.Cookie.HttpOnly = true;
+
+        o.Cookie.SameSite = SameSiteMode.Lax;
     });
+
 
 builder.Services.AddAuthorization(o => o.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
