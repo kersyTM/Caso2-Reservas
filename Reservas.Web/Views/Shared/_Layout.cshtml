@@ -33,7 +33,10 @@
     {
         <div class="alert alert-success">@mensaje</div>
     }
-    @RenderBody()
-</main>
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

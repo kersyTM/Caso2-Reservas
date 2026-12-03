@@ -1,11 +1,15 @@
-@model Reserva
+@model Reservas.Web.Models.NuevaReservaVm
+
 @{
     ViewData["Title"] = "Nueva reserva";
-    var salas = (IEnumerable<Sala>)ViewBag.Salas;
+    var salas = (IEnumerable<Reservas.Abstracciones.Sala>)ViewBag.Salas;
 }
+
 <h1 class="h4 mb-3">Nueva reserva</h1>
+
 <form asp-action="Crear" method="post" class="col-md-6">
     <div asp-validation-summary="All" class="text-danger"></div>
+
     <div class="mb-3">
         <label asp-for="SalaId" class="form-label">Sala</label>
         <select asp-for="SalaId" class="form-select">
@@ -15,18 +19,27 @@
                 <option value="@s.Id">@s.Nombre (capacidad @s.Capacidad)</option>
             }
         </select>
+        <span asp-validation-for="SalaId" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="Inicio" class="form-label"></label>
         <input asp-for="Inicio" type="datetime-local" class="form-control" />
+        <span asp-validation-for="Inicio" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="Fin" class="form-label"></label>
         <input asp-for="Fin" type="datetime-local" class="form-control" />
+        <span asp-validation-for="Fin" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="Motivo" class="form-label"></label>
         <input asp-for="Motivo" class="form-control" />
+        <span asp-validation-for="Motivo" class="text-danger"></span>
     </div>
+
     <button class="btn btn-primary" type="submit">Reservar</button>
 </form>
+

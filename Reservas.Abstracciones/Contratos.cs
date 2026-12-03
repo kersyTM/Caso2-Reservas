@@ -27,12 +27,14 @@ public interface IServicioCuentas
     void Registrar(string correo, string nombre, string clave, RolUsuario rol);
 }
 
+
 public interface IServicioReservas
 {
     IReadOnlyList<Sala> ListarSalas();
     Reserva Obtener(int id);
+    Reserva Crear(NuevaReservaDto datos, string usuarioCorreo);
     void Cancelar(int id);
     IReadOnlyList<Reserva> MisReservas(string correo);
     IReadOnlyList<Reserva> Todas();
-
 }
+
