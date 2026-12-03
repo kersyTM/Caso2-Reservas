@@ -34,4 +34,5 @@ public interface IServicioReservas
     void Cancelar(int id);
     IReadOnlyList<Reserva> MisReservas(string correo);
     IReadOnlyList<Reserva> Todas();
+
 }
